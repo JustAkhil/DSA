@@ -1,15 +1,19 @@
 class Solution {
-    public int longestCommonSubsequence(String s1, String s2) {
-        int m=s1.length()-1;
-        int n=s2.length()-1;
+    public int longestCommonSubsequence(String text1, String text2) {
+        StringBuilder a=new StringBuilder(text1);
+        StringBuilder b=new StringBuilder(text2);
+        int m=a.length();
+        int n=b.length();
         int[][] dp=new int[m+1][n+1];
-        for(int[] row : dp) Arrays.fill(row,-1);
-        return LCS(m,n,s1,s2,dp);
+        for(int[] row : dp){
+            Arrays.fill(row,-1);
+        }
+        return lcs(m,n,a,b,dp);
     }
-    public static int LCS(int i,int j,String s1,String s2,int[][] dp){
-        if(i<0 || j<0) return 0;
-        if(dp[i][j]!=-1) return dp[i][j];
-        if(s1.charAt(i)==s2.charAt(j)) return dp[i][j]=1+LCS(i-1,j-1,s1,s2,dp);
-        return dp[i][j]=Math.max(LCS(i,j-1,s1,s2,dp),LCS(i-1,j,s1,s2,dp));
+    public static int lcs(int m,int n,StringBuilder a,StringBuilder b,int[][] dp){
+        if(m==0 || n==0) return 0;
+        if(dp[m][n]!=-1) return dp[m][n];
+        if(a.charAt(m-1)==b.charAt(n-1)) return dp[m][n]=1+lcs(m-1,n-1,a,b,dp);
+        return dp[m][n]=Math.max(lcs(m-1,n,a,b,dp),lcs(m,n-1,a,b,dp));
     }
 }
