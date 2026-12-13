@@ -4,22 +4,19 @@ class Solution {
         if(n%2==1) return false;
         Stack<Character>st=new Stack<>();
         for(int i=0; i<n; i++){
-            char ch=s.charAt(i);
-            if(ch=='(' || ch=='[' || ch=='{') st.push(ch);
+            if(s.charAt(i)=='[' || s.charAt(i)=='(' ||s.charAt(i)=='{') st.push(s.charAt(i));
             else{
                 if(st.size()==0) return false;
-                char top=st.peek();
-                if(sameStyle(top,ch)) st.pop();
-                else return false;
+                if(!isValid(st.peek(),s.charAt(i))) return false;
+                st.pop();
             }
         }
-        return (st.size()==0);
+        return st.size()==0;
     }
-    
-    private static boolean sameStyle(char a,char b){
-        if(a=='(' && b==')') return true;
-        if(a=='{' && b=='}') return true;
-        if(a=='[' && b==']') return true;
+    public static boolean isValid(char top,char curr){
+        if(top=='(' && curr==')') return true;
+        if(top=='{' && curr=='}') return true;
+        if(top=='[' && curr==']') return true;
         return false;
     }
 }
