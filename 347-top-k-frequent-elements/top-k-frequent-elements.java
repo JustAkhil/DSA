@@ -1,8 +1,8 @@
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
-        HashMap<Integer,Integer>map= new HashMap<>();
-        int[] ans=new int[k];
         PriorityQueue<Pair>pq=new PriorityQueue<>();
+        HashMap<Integer,Integer>map=new HashMap<>();
+        int[] ans=new int[k];
         for(int ele : nums){
             map.put(ele,map.getOrDefault(ele,0)+1);
         }
@@ -19,14 +19,12 @@ class Solution {
 class Pair implements Comparable<Pair>{
     int val;
     int freq;
-    Pair(int val,int freq){
-        this.val=val;
+    public Pair(int val,int freq){
         this.freq=freq;
+        this.val=val;
     }
-
     public int compareTo(Pair p){
-        if(p.freq==this.freq) 
-        return this.val-p.val;
+        if(p.freq==this.freq) return this.val-p.val;
         return this.freq-p.freq;
     }
 }
